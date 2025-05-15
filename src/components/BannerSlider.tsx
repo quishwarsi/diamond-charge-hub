@@ -1,8 +1,7 @@
 
 import React, { useState, useEffect } from "react";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "./Badge";
 import { Zap } from "lucide-react";
 
@@ -15,6 +14,7 @@ interface BannerImage {
 export const BannerSlider = () => {
   const [bannerImages, setBannerImages] = useState<BannerImage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const fetchBannerImages = async () => {
@@ -23,12 +23,11 @@ export const BannerSlider = () => {
         // Attempt to fetch images from Supabase storage
         const { data: storageData, error: storageError } = await supabase
           .storage
-          .from('images')
-          .list();
+          .from('mlbb-store')
+          .list('banners');
 
         if (storageError) {
-          console.error('Error fetching images from storage:', storageError);
-          // Fallback to placeholder images if there's an error
+          console.error('Error fetching banner images:', storageError);
           usePlaceholderImages();
           return;
         }
@@ -43,11 +42,11 @@ export const BannerSlider = () => {
 
           if (imageFiles.length > 0) {
             const images = await Promise.all(
-              imageFiles.slice(0, 2).map(async (file) => {
+              imageFiles.map(async (file) => {
                 const { data: url } = supabase
                   .storage
-                  .from('images')
-                  .getPublicUrl(file.name);
+                  .from('mlbb-store')
+                  .getPublicUrl(`banners/${file.name}`);
                 
                 return {
                   id: file.id,
@@ -57,17 +56,7 @@ export const BannerSlider = () => {
               })
             );
 
-            // Add a placeholder for the third image
-            const allImages = [
-              ...images,
-              {
-                id: 'placeholder',
-                url: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679',
-                title: 'Coming Soon'
-              }
-            ];
-
-            setBannerImages(allImages);
+            setBannerImages(images);
           } else {
             usePlaceholderImages();
           }
@@ -88,12 +77,12 @@ export const BannerSlider = () => {
         {
           id: 'placeholder1',
           url: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679',
-          title: 'MLBB Special Event'
+          title: 'Special Event'
         },
         {
           id: 'placeholder2',
           url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158',
-          title: 'Naruto Collaboration'
+          title: 'Collaboration'
         },
         {
           id: 'placeholder3',
@@ -104,7 +93,21 @@ export const BannerSlider = () => {
     };
 
     fetchBannerImages();
-  }, []);
+
+    // Auto-slide functionality
+    const interval = setInterval(() => {
+      setActiveIndex(prevIndex => 
+        prevIndex === bannerImages.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [bannerImages.length]);
+
+  // Handle manual swipe
+  const handleSlideChange = (index: number) => {
+    setActiveIndex(index);
+  };
 
   if (isLoading) {
     return (
@@ -116,10 +119,10 @@ export const BannerSlider = () => {
 
   return (
     <div className="relative w-full overflow-hidden">
-      <Carousel className="w-full">
+      <Carousel className="w-full" opts={{ loop: true, align: "start" }}>
         <CarouselContent>
           {bannerImages.map((image, index) => (
-            <CarouselItem key={image.id}>
+            <CarouselItem key={image.id} onSelect={() => handleSlideChange(index)}>
               <div className="relative flex min-h-[450px] mobile:min-h-[300px] w-full items-center justify-center p-0">
                 <img
                   src={image.url}
@@ -133,15 +136,13 @@ export const BannerSlider = () => {
                     {image.title || `Featured Event ${index + 1}`}
                   </Badge>
                   <h2 className="text-heading-1 font-heading-1 text-white text-center">
-                    MLBB Diamond Store
+                    Restless Store
                   </h2>
                 </div>
               </div>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2" />
-        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2" />
       </Carousel>
 
       {/* Dots indicator */}
@@ -149,7 +150,8 @@ export const BannerSlider = () => {
         {bannerImages.map((_, index) => (
           <span
             key={index}
-            className={`h-2 w-2 rounded-full ${index === 0 ? "bg-white" : "bg-white/50"}`}
+            className={`h-2 w-2 rounded-full transition-all duration-300 ${index === activeIndex ? "bg-white w-4" : "bg-white/50"}`}
+            onClick={() => handleSlideChange(index)}
           ></span>
         ))}
       </div>
