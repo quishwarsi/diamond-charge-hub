@@ -1,10 +1,10 @@
 
 import React, { useState } from 'react';
-import { Dialog } from "@/components/ui/dialog";
+import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from './Button';
 import { Badge } from './Badge';
 import { toast } from '@/components/ui/sonner';
-import { zap } from 'lucide-react';
+import { Zap } from 'lucide-react';
 
 interface CheckoutDialogProps {
   open: boolean;
@@ -65,14 +65,14 @@ const CheckoutDialog = ({ open, onOpenChange, packDetails }: CheckoutDialogProps
   if (!packDetails) return null;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <Dialog.Content className="sm:max-w-[425px]">
-        <Dialog.Header>
-          <Dialog.Title className="text-xl font-bold text-brand-900">Complete Your Purchase</Dialog.Title>
-          <Dialog.Description className="text-sm text-gray-500">
+    <div className={`fixed inset-0 bg-black/50 flex items-center justify-center z-50 ${open ? 'block' : 'hidden'}`}>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-bold text-brand-900">Complete Your Purchase</DialogTitle>
+          <DialogDescription className="text-sm text-gray-500">
             Please enter your MLBB details to complete the purchase.
-          </Dialog.Description>
-        </Dialog.Header>
+          </DialogDescription>
+        </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4 pt-4">
           <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
@@ -85,7 +85,7 @@ const CheckoutDialog = ({ open, onOpenChange, packDetails }: CheckoutDialogProps
                 <span className="font-bold text-brand-600">₹{packDetails.price}</span>
               </div>
             </div>
-            <Badge variant="error" icon={<zap.Zap size={14} />}>
+            <Badge variant="error" icon={<Zap size={14} />}>
               {packDetails.type === 'diamond' ? 'Diamonds' : 
                packDetails.type === 'pass' ? 'Subscription' : 'Event'}
             </Badge>
@@ -138,8 +138,8 @@ const CheckoutDialog = ({ open, onOpenChange, packDetails }: CheckoutDialogProps
         <div className="mt-4 text-xs text-center text-gray-500">
           By completing this purchase, you agree to our Terms of Service
         </div>
-      </Dialog.Content>
-    </Dialog>
+      </DialogContent>
+    </div>
   );
 };
 

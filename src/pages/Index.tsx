@@ -8,7 +8,7 @@ import { IconWithBackground } from "@/components/IconWithBackground";
 import { IconButton } from "@/components/IconButton";
 import CheckoutDialog from "@/components/CheckoutDialog";
 import { diamondPacks, specialPasses, eventBundles } from "@/data/diamondPacks";
-import { diamond, zap, star, crown, moon, messageCircle, shoppingCart } from "lucide-react";
+import { Diamond, Zap, Star, Crown, Moon, MessageCircle, ShoppingCart } from 'lucide-react';
 import { toast } from "@/components/ui/sonner";
 
 const Index = () => {
