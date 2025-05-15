@@ -7,7 +7,9 @@ import { ToggleGroup } from "@/components/ToggleGroup";
 import { IconWithBackground } from "@/components/IconWithBackground";
 import { IconButton } from "@/components/IconButton";
 import CheckoutDialog from "@/components/CheckoutDialog";
-import { diamondPacks, specialPasses, eventBundles } from "@/data/diamondPacks";
+import { BannerSlider } from "@/components/BannerSlider";
+import { DiamondCategoryTabs } from "@/components/DiamondCategoryTabs";
+import { specialPasses, eventBundles } from "@/data/diamondPacks";
 import { Diamond, Zap, Star, Crown, Moon, MessageCircle, ShoppingCart } from 'lucide-react';
 import { toast } from "@/components/ui/sonner";
 
@@ -31,36 +33,8 @@ const Index = () => {
   return (
     <DefaultPageLayout>
       <div className="flex h-full w-full flex-col items-start">
-        {/* Hero Section */}
-        <div className="flex min-h-[576px] w-full flex-col items-center justify-center gap-12 overflow-hidden bg-brand-900 px-4 py-32 relative">
-          <div className="flex flex-col items-center justify-center gap-8 z-10">
-            <Badge variant="error" icon={<Zap size={16} />}>
-              Naruto x MLBB Collaboration Live
-            </Badge>
-            <div className="flex w-full max-w-[768px] flex-col items-start gap-4">
-              <span className="w-full font-['Inter'] text-[72px] font-[900] leading-[72px] text-brand-300 text-center -tracking-[0.04em] mobile:text-[48px] mobile:leading-[48px]">
-                RECHARGE DIAMONDS
-              </span>
-              <span className="w-full font-['Inter'] text-[28px] font-[600] leading-[28px] text-white text-center mobile:text-[20px]">
-                Get instant diamonds at the best prices
-              </span>
-            </div>
-            <Button
-              variant="brand-secondary"
-              size="large"
-              icon={<ShoppingCart size={20} />}
-              onClick={handleRechargeNow}
-              className="hover-scale"
-            >
-              Recharge Now
-            </Button>
-          </div>
-          <img
-            className="w-full h-full object-cover absolute inset-0 opacity-50"
-            src="https://images.unsplash.com/photo-1614728263952-84ea256f9679"
-            alt="MLBB Background"
-          />
-        </div>
+        {/* Banner Slider */}
+        <BannerSlider />
 
         {/* Main Content */}
         <div className="flex w-full flex-col items-center gap-12 bg-default-background px-6 py-12">
@@ -84,35 +58,7 @@ const Index = () => {
             </div>
 
             {filterType === "diamonds" && (
-              <div className="w-full items-start gap-6 grid grid-cols-4 md:grid-cols-3 sm:grid-cols-2 mobile:grid mobile:grid-cols-1">
-                {diamondPacks.map((pack) => (
-                  <div 
-                    key={pack.id} 
-                    className="flex flex-col items-start gap-4 rounded-lg border border-solid border-neutral-border bg-neutral-50 px-6 py-6 diamond-card"
-                  >
-                    <IconWithBackground size="large" icon={<Diamond size={24} />} />
-                    <div className="flex w-full flex-col items-start gap-2">
-                      <span className="text-heading-2 font-heading-2 text-brand-900">
-                        {pack.name}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span className="text-heading-3 font-heading-3 text-error-600 line-through">
-                          ₹{pack.originalPrice}
-                        </span>
-                        <span className="text-heading-2 font-heading-2 text-brand-600">
-                          ₹{pack.price}
-                        </span>
-                      </div>
-                    </div>
-                    <Button
-                      className="h-8 w-full flex-none hover-scale"
-                      onClick={() => handlePurchase(pack)}
-                    >
-                      Buy Now
-                    </Button>
-                  </div>
-                ))}
-              </div>
+              <DiamondCategoryTabs onPurchase={handlePurchase} />
             )}
           </div>
 
