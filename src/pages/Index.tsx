@@ -34,7 +34,7 @@ const Index = () => {
         {/* Hero Section */}
         <div className="flex min-h-[576px] w-full flex-col items-center justify-center gap-12 overflow-hidden bg-brand-900 px-4 py-32 relative">
           <div className="flex flex-col items-center justify-center gap-8 z-10">
-            <Badge variant="error" icon={<zap.Zap size={16} />}>
+            <Badge variant="error" icon={<Zap size={16} />}>
               Naruto x MLBB Collaboration Live
             </Badge>
             <div className="flex w-full max-w-[768px] flex-col items-start gap-4">
@@ -48,7 +48,7 @@ const Index = () => {
             <Button
               variant="brand-secondary"
               size="large"
-              icon={<shoppingCart.ShoppingCart size={20} />}
+              icon={<ShoppingCart size={20} />}
               onClick={handleRechargeNow}
               className="hover-scale"
             >
@@ -90,7 +90,7 @@ const Index = () => {
                     key={pack.id} 
                     className="flex flex-col items-start gap-4 rounded-lg border border-solid border-neutral-border bg-neutral-50 px-6 py-6 diamond-card"
                   >
-                    <IconWithBackground size="large" icon={<diamond.Diamond size={24} />} />
+                    <IconWithBackground size="large" icon={<Diamond size={24} />} />
                     <div className="flex w-full flex-col items-start gap-2">
                       <span className="text-heading-2 font-heading-2 text-brand-900">
                         {pack.name}
@@ -129,9 +129,9 @@ const Index = () => {
                 >
                   <Badge 
                     variant={pass.badge.variant} 
-                    icon={pass.badge.icon === 'star' ? <star.Star size={14} /> : 
-                           pass.badge.icon === 'crown' ? <crown.Crown size={14} /> : 
-                           <moon.Moon size={14} />}
+                    icon={pass.badge.icon === 'star' ? <Star size={14} /> : 
+                           pass.badge.icon === 'crown' ? <Crown size={14} /> : 
+                           <Moon size={14} />}
                   >
                     {pass.badge.text}
                   </Badge>
@@ -165,8 +165,8 @@ const Index = () => {
                 >
                   <Badge 
                     variant={event.badge.variant} 
-                    icon={event.badge.icon === 'zap' ? <zap.Zap size={14} /> : 
-                           <star.Star size={14} />}
+                    icon={event.badge.icon === 'zap' ? <Zap size={14} /> : 
+                           <Star size={14} />}
                   >
                     {event.badge.text}
                   </Badge>
@@ -201,7 +201,7 @@ const Index = () => {
           <IconButton
             variant="brand-primary"
             size="large"
-            icon={<messageCircle.MessageCircle size={24} />}
+            icon={<MessageCircle size={24} />}
             onClick={() => toast.success("Support chat is coming soon!")}
           />
         </div>
