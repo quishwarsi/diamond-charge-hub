@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,7 +62,42 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				// Custom colors for MLBB store
+				brand: {
+					300: '#D6BCFA',
+					600: '#7E69AB',
+					800: '#5D4A8A',
+					900: '#1A1F2C'
+				},
+				error: {
+					600: '#E53E3E'
+				},
+				warning: {
+					DEFAULT: '#F6AD55'
+				},
+				neutral: {
+					50: '#F9FAFB',
+					100: '#F3F4F6',
+					300: '#D1D5DB',
+					border: '#E5E7EB'
 				}
+			},
+			fontFamily: {
+				heading: ['Inter', 'sans-serif'],
+				body: ['Inter', 'sans-serif']
+			},
+			fontSize: {
+				'heading-1': '2.25rem',
+				'heading-2': '1.5rem',
+				'heading-3': '1.25rem',
+				'body': '1rem',
+			},
+			fontWeight: {
+				'heading-1': '700',
+				'heading-2': '600',
+				'heading-3': '500',
+				'body': '400',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -84,11 +120,20 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'pulse-light': {
+					'0%, 100%': {
+						opacity: '1',
+					},
+					'50%': {
+						opacity: '0.7',
+					},
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'pulse-light': 'pulse-light 2s ease-in-out infinite'
 			}
 		}
 	},
